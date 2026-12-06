@@ -313,30 +313,34 @@ export class MinimalisticAreaCard extends LitElement implements LovelaceCard {
         })}
         tabindex=${ifDefined(hasAction(this.config.tap_action) ? '0' : undefined)}
       >
-        ${imageUrl
-          ? html`<img
-              src=${imageUrl}
-              class=${classMap({
-                darken: this._getOrDefault(null, this.config.darken_image, false),
-              })}
-            />`
-          : null}
-        ${this.config.camera_image
-          ? html`<div
-              class=${classMap({
-                camera: true,
-                darken: this._getOrDefault(null, this.config.darken_image, false),
-              })}
-            >
-              <hui-image
-                .hass=${this.hass}
-                .cameraImage=${this.config.camera_image}
-                .entity=${this.config.camera_image}
-                .cameraView=${this.config.camera_view || 'auto'}
-                .width=${'100%'}
-              ></hui-image>
-            </div>`
-          : null}
+        ${
+          imageUrl
+            ? html`<img
+                src=${imageUrl}
+                class=${classMap({
+                  darken: this._getOrDefault(null, this.config.darken_image, false),
+                })}
+              />`
+            : null
+        }
+        ${
+          this.config.camera_image
+            ? html`<div
+                class=${classMap({
+                  camera: true,
+                  darken: this._getOrDefault(null, this.config.darken_image, false),
+                })}
+              >
+                <hui-image
+                  .hass=${this.hass}
+                  .cameraImage=${this.config.camera_image}
+                  .entity=${this.config.camera_image}
+                  .cameraView=${this.config.camera_view || 'auto'}
+                  .width=${'100%'}
+                ></hui-image>
+              </div>`
+            : null
+        }
 
         <div
           class="${classMap({
@@ -477,24 +481,30 @@ export class MinimalisticAreaCard extends LitElement implements LovelaceCard {
             .stateObj=${stateObj}
             .title=${title}
             .overrideIcon=${icon}
-            .stateColor=${entityConf.state_color !== undefined
-              ? entityConf.state_color
-              : this.config.state_color !== undefined
-                ? this.config.state_color
-                : true}
+            .stateColor=${
+              entityConf.state_color !== undefined
+                ? entityConf.state_color
+                : this.config.state_color !== undefined
+                  ? this.config.state_color
+                  : true
+            }
             .color=${color}
             style=${styleMap(color ? { color } : {})}
           ></state-badge>
         </ha-icon-button>
-        ${currentState != null && isSensor && entityConf.show_state
-          ? html`
-              <div class="state">
-                ${entityConf.attribute
-                  ? html` ${entityConf.prefix} ${stateObj.attributes[entityConf.attribute]} ${entityConf.suffix} `
-                  : currentState}
-              </div>
-            `
-          : null}
+        ${
+          currentState != null && isSensor && entityConf.show_state
+            ? html`
+                <div class="state">
+                  ${
+                    entityConf.attribute
+                      ? html` ${entityConf.prefix} ${stateObj.attributes[entityConf.attribute]} ${entityConf.suffix} `
+                      : currentState
+                  }
+                </div>
+              `
+            : null
+        }
       </div>
     `;
   }
